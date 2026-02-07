@@ -1,0 +1,16 @@
+<div *ngIf="loading()">
+  Loading metrics...
+</div>
+
+<div *ngIf="error() as err">
+  Error: {{ err }}
+</div>
+
+<div *ngFor="let m of metrics()">
+  <p>
+    CPU: {{ m.cpu }}%, 
+    RAM: {{ m.memory }}%, 
+    Disk: {{ m.disk }}%, 
+    Timestamp: {{ m.timestamp | date:'HH:mm:ss' }}
+  </p>
+</div>
